@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ShafiAlee Tech Labs — Complete Networking Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#06101c; --bg2:#091726; --bg3:#0c1e32; --card:#0f2240;
+  --blue:#00aaff; --blue2:#0077cc; --blue3:#004a99;
+  --green:#3df07a; --green2:#22c745;
+  --white:#eaf6ff; --silver:#7aabcc; --dim:#3a6080;
+  --border:rgba(0,170,255,0.13); --gborder:rgba(61,240,122,0.13);
+  --glow:0 0 28px rgba(0,170,255,0.35); --gglow:0 0 28px rgba(61,240,122,0.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden;font-size:16px}
+
+/* ── ANIMATED CIRCUIT BG ── */
+.bg-wrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,170,255,0.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,170,255,0.05) 1px,transparent 1px);
+  background-size:60px 60px}
+.bg-glow1{position:absolute;top:-20%;left:-10%;width:60%;height:60%;
+  background:radial-gradient(ellipse,rgba(0,100,200,0.12) 0%,transparent 65%)}
+.bg-glow2{position:absolute;bottom:-20%;right:-10%;width:50%;height:50%;
+  background:radial-gradient(ellipse,rgba(0,180,80,0.08) 0%,transparent 65%)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:74px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;background:rgba(6,16,28,0.97);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.logo-area{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+
+/* SVG INLINE LOGO */
+.logo-svg-wrap{
+  width:52px;height:52px;border-radius:10px;overflow:hidden;
+  box-shadow:0 0 20px rgba(0,170,255,0.4),0 0 40px rgba(61,240,122,0.15);
+  flex-shrink:0;
+}
+.logo-svg-wrap svg{display:block;width:100%;height:100%}
+.logo-text-wrap{display:flex;flex-direction:column;line-height:1}
+.logo-brand{font-family:'Exo 2',sans-serif;font-weight:900;font-size:1.15rem;color:var(--white);letter-spacing:0.3px}
+.logo-brand span{color:var(--blue)}
+.logo-slogan{font-size:0.58rem;letter-spacing:3.5px;color:var(--green);text-transform:uppercase;margin-top:3px}
+
+.nav-links{display:flex;align-items:center;gap:3px;list-style:none}
+.nav-links a{
+  display:block;padding:8px 15px;
+  font-family:'Exo 2',sans-serif;font-weight:600;font-size:0.74rem;
+  letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;
+  color:var(--silver);border-radius:5px;transition:all .2s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--white);background:rgba(0,170,255,0.1)}
+.nav-cta{background:linear-gradient(135deg,var(--blue),var(--blue2))!important;color:#fff!important;box-shadow:var(--glow)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(0,170,255,0.55)!important}
+
+.nav-socials{display:flex;align-items:center;gap:7px;margin-left:10px}
+.nsoc{
+  width:33px;height:33px;border-radius:7px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  color:var(--silver);transition:all .2s;background:rgba(0,170,255,0.04);
+}
+.nsoc:hover{border-color:var(--blue);color:var(--blue);background:rgba(0,170,255,0.12)}
+
+/* ── TICKER ── */
+.ticker{
+  position:relative;z-index:1;margin-top:74px;
+  background:linear-gradient(90deg,#081522,#0d2340,#081522);
+  border-bottom:1px solid var(--border);
+  padding:8px 5%;display:flex;align-items:center;gap:22px;overflow:hidden;
+}
+.t-badge{flex-shrink:0;display:flex;align-items:center;gap:8px;
+  font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.62rem;
+  letter-spacing:3px;text-transform:uppercase;color:var(--green);white-space:nowrap}
+.ldot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:ldot 2s infinite}
+@keyframes ldot{0%,100%{box-shadow:0 0 0 0 rgba(61,240,122,.6)}50%{box-shadow:0 0 0 6px rgba(61,240,122,0)}}
+.t-track{overflow:hidden;flex:1}
+.t-inner{display:flex;gap:52px;animation:tick 36s linear infinite;white-space:nowrap}
+.t-inner span{font-size:0.72rem;color:var(--dim)}
+.t-inner span b{color:var(--blue);font-weight:600}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.15fr 0.85fr;
+  align-items:center;gap:56px;
+  min-height:calc(100vh - 110px);
+  padding:72px 5% 80px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(0,170,255,0.08);border:1px solid rgba(0,170,255,0.25);
+  border-radius:5px;padding:7px 18px;margin-bottom:20px;
+  font-family:'Exo 2',sans-serif;font-weight:600;font-size:0.67rem;
+  letter-spacing:3px;text-transform:uppercase;color:var(--blue);
+  animation:up .7s .1s both;
+}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}
+.hero h1{
+  font-family:'Exo 2',sans-serif;font-weight:900;
+  font-size:clamp(2.6rem,5.5vw,4.8rem);line-height:1.02;
+  animation:up .7s .25s both;
+}
+.hero h1 .c1{color:var(--white)}
+.hero h1 .c2{color:var(--blue)}
+.hero h1 .c3{color:var(--green);font-style:italic}
+.hero-lbd{
+  margin-top:10px;font-family:'Exo 2',sans-serif;font-weight:700;
+  font-size:0.9rem;letter-spacing:6px;color:var(--green);text-transform:uppercase;
+  animation:up .7s .35s both;
+}
+.hero-desc{
+  margin:18px 0 28px;font-size:1rem;line-height:1.82;color:var(--silver);
+  max-width:560px;animation:up .7s .43s both;
+}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px;animation:up .7s .5s both}
+.htag{
+  font-family:'Exo 2',sans-serif;font-weight:600;font-size:0.63rem;
+  letter-spacing:1px;padding:5px 12px;border-radius:3px;text-transform:uppercase;
+  background:rgba(0,170,255,0.08);border:1px solid rgba(0,170,255,0.2);color:var(--blue);
+  transition:all .2s;cursor:default;
+}
+.htag:hover{background:rgba(0,170,255,0.18);border-color:var(--blue)}
+.htag.g{background:rgba(61,240,122,0.07);border-color:rgba(61,240,122,0.2);color:var(--green)}
+.htag.g:hover{background:rgba(61,240,122,0.16);border-color:var(--green)}
+
+.hero-btns{display:flex;gap:13px;flex-wrap:wrap;animation:up .7s .58s both}
+.btn-fill{
+  padding:13px 30px;background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:#fff;font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.78rem;
+  letter-spacing:2px;text-transform:uppercase;text-decoration:none;
+  border-radius:5px;border:none;cursor:pointer;
+  box-shadow:var(--glow);transition:all .25s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-fill:hover{transform:translateY(-3px);box-shadow:0 8px 34px rgba(0,170,255,0.6)}
+.btn-line{
+  padding:12px 30px;background:transparent;color:var(--green);
+  font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.78rem;
+  letter-spacing:2px;text-transform:uppercase;text-decoration:none;
+  border-radius:5px;border:1px solid rgba(61,240,122,0.35);cursor:pointer;
+  transition:all .25s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-line:hover{background:rgba(61,240,122,0.1);border-color:var(--green);transform:translateY(-2px)}
+
+.hero-stats{
+  display:flex;margin-top:42px;border:1px solid var(--border);
+  border-radius:7px;overflow:hidden;animation:up .7s .7s both;
+}
+.hst{flex:1;padding:15px 12px;border-right:1px solid var(--border);text-align:center}
+.hst:last-child{border-right:none}
+.hst-n{font-family:'Exo 2',sans-serif;font-weight:900;font-size:1.65rem;color:var(--blue);line-height:1}
+.hst-l{font-size:0.63rem;color:var(--dim);margin-top:4px;letter-spacing:1px}
+
+/* HERO RIGHT */
+.hero-right{display:flex;flex-direction:column;align-items:center;gap:28px;animation:fi 1s .4s both}
+
+/* BIG INLINE SVG LOGO */
+.big-logo-svg{
+  width:min(420px,100%);border-radius:20px;
+  background:linear-gradient(145deg,#091e38,#0d2848);
+  border:1px solid rgba(0,170,255,0.2);
+  padding:30px;
+  box-shadow:0 0 60px rgba(0,170,255,0.2),0 0 120px rgba(61,240,122,0.08),0 30px 80px rgba(0,0,0,0.5);
+  display:flex;align-items:center;justify-content:center;
+}
+.big-logo-svg svg{width:100%;max-width:360px;height:auto}
+
+.hero-soc-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hsoc{
+  display:flex;align-items:center;gap:8px;padding:10px 18px;
+  border-radius:6px;text-decoration:none;border:1px solid var(--border);
+  color:var(--silver);background:var(--bg3);
+  font-family:'Exo 2',sans-serif;font-weight:600;font-size:0.68rem;
+  letter-spacing:1px;text-transform:uppercase;transition:all .25s;
+}
+.hsoc:hover{transform:translateY(-3px)}
+.hsoc.fb:hover{border-color:#1877f2;color:#1877f2;box-shadow:0 6px 20px rgba(24,119,242,.25)}
+.hsoc.yt:hover{border-color:#ff2020;color:#ff2020;box-shadow:0 6px 20px rgba(255,32,32,.25)}
+.hsoc.tt:hover{border-color:#69c9d0;color:#69c9d0;box-shadow:0 6px 20px rgba(105,201,208,.25)}
+.hsoc.ig:hover{border-color:#e1306c;color:#e1306c;box-shadow:0 6px 20px rgba(225,48,108,.25)}
+
+/* ── SECTION SHARED ── */
+section{position:relative;z-index:1}
+.wrap{padding:88px 5%}
+.sh{margin-bottom:52px}
+.stag{font-family:'Exo 2',sans-serif;font-size:.62rem;letter-spacing:4px;color:var(--green);text-transform:uppercase;margin-bottom:9px}
+.stitle{font-family:'Exo 2',sans-serif;font-weight:900;font-size:clamp(1.85rem,3.5vw,2.9rem);color:var(--white);line-height:1.08}
+.stitle span{color:var(--blue)}
+.ssub{margin-top:12px;font-size:.95rem;color:var(--silver);max-width:540px;line-height:1.78}
+.sline{width:42px;height:3px;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:2px;margin-top:14px}
+
+/* ── BRANDS STRIP ── */
+#brands{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.brands-intro{text-align:center;margin-bottom:44px}
+.brands-cats{display:flex;flex-direction:column;gap:36px}
+.brand-row-wrap{}
+.brand-row-title{
+  font-family:'Exo 2',sans-serif;font-weight:700;font-size:.7rem;
+  letter-spacing:4px;text-transform:uppercase;color:var(--dim);
+  margin-bottom:16px;display:flex;align-items:center;gap:12px;
+}
+.brand-row-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.brand-row{display:flex;flex-wrap:wrap;gap:12px}
+.brand-pill{
+  display:flex;align-items:center;gap:9px;
+  padding:10px 18px;border-radius:7px;
+  background:var(--bg3);border:1px solid var(--border);
+  font-family:'Exo 2',sans-serif;font-weight:700;font-size:.82rem;
+  color:var(--white);letter-spacing:.5px;transition:all .25s;cursor:default;
+}
+.brand-pill:hover{transform:translateY(-3px);border-color:rgba(0,170,255,0.4);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.brand-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.bd-blue{background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.bd-green{background:var(--green);box-shadow:0 0 8px var(--green)}
+.bd-amber{background:#ffaa00;box-shadow:0 0 8px #ffaa00}
+.bd-red{background:#ff4444;box-shadow:0 0 8px #ff4444}
+.bd-purple{background:#a366ff;box-shadow:0 0 8px #a366ff}
+.brand-badge{font-size:.58rem;padding:2px 7px;border-radius:3px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.bb-net{background:rgba(0,170,255,.15);color:var(--blue);border:1px solid rgba(0,170,255,.25)}
+.bb-voip{background:rgba(163,102,255,.15);color:#a366ff;border:1px solid rgba(163,102,255,.25)}
+.bb-att{background:rgba(61,240,122,.12);color:var(--green);border:1px solid rgba(61,240,122,.22)}
+.bb-fiber{background:rgba(255,170,0,.12);color:#ffaa00;border:1px solid rgba(255,170,0,.22)}
+.bb-cctv{background:rgba(255,68,68,.12);color:#ff4444;border:1px solid rgba(255,68,68,.22)}
+
+/* ── MENU ── */
+#menu{background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.mtile{
+  background:var(--bg2);border:1px solid var(--border);border-radius:9px;
+  padding:32px 20px;text-align:center;text-decoration:none;display:block;
+  position:relative;overflow:hidden;transition:all .28s;
+}
+.mtile::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--green));
+  transform:scaleX(0);transition:transform .35s;
+}
+.mtile:hover::after{transform:scaleX(1)}
+.mtile:hover{border-color:rgba(0,170,255,0.4);transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.mico{font-size:2rem;display:block;margin-bottom:12px}
+.mnum{font-family:'Exo 2',sans-serif;font-size:.57rem;letter-spacing:3px;color:var(--dim);margin-bottom:6px}
+.mlbl{font-family:'Exo 2',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:1.5px;color:var(--blue);margin-bottom:8px}
+.mdsc{font-size:.81rem;color:var(--silver);line-height:1.55}
+
+/* ── SERVICES ── */
+#services{background:var(--bg2)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:2px;background:var(--border);border-radius:9px;overflow:hidden}
+.sc{background:var(--bg2);padding:32px 26px;position:relative;transition:background .25s;cursor:default}
+.sc:hover{background:var(--bg3)}
+.sc::after{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--blue),var(--green));transform:scaleY(0);transform-origin:top;transition:transform .35s}
+.sc:hover::after{transform:scaleY(1)}
+.si{width:52px;height:52px;border-radius:11px;margin-bottom:16px;background:rgba(0,170,255,0.1);border:1px solid rgba(0,170,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;transition:all .25s}
+.sc:hover .si{background:rgba(0,170,255,0.22);box-shadow:var(--glow)}
+.sn{font-family:'Exo 2',sans-serif;font-weight:700;font-size:1rem;color:var(--white);margin-bottom:9px}
+.sd{font-size:.86rem;color:var(--silver);line-height:1.68;margin-bottom:13px}
+.stgs{display:flex;flex-wrap:wrap;gap:6px}
+.tg{font-family:'Exo 2',sans-serif;font-size:.6rem;font-weight:600;padding:3px 9px;border-radius:3px;letter-spacing:1px;text-transform:uppercase;background:rgba(0,170,255,0.08);color:var(--blue);border:1px solid rgba(0,170,255,0.18)}
+.tg.g{background:rgba(61,240,122,0.07);color:var(--green);border-color:rgba(61,240,122,0.2)}
+.tg.a{background:rgba(255,170,0,0.08);color:#ffaa00;border-color:rgba(255,170,0,0.2)}
+.tg.r{background:rgba(255,68,68,0.08);color:#ff6666;border-color:rgba(255,68,68,0.2)}
+.tg.p{background:rgba(163,102,255,0.08);color:#b388ff;border-color:rgba(163,102,255,0.2)}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:19px}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:9px;overflow:hidden;transition:all .28s}
+.pc:hover{transform:translateY(-5px);box-shadow:0 16px 52px rgba(0,0,0,.4);border-color:rgba(0,170,255,0.35)}
+.ph{padding:22px 23px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pico{font-size:1.8rem}
+.pbg{font-family:'Exo 2',sans-serif;font-size:.58rem;letter-spacing:2px;padding:4px 10px;border-radius:3px;text-transform:uppercase;font-weight:700}
+.p-live{background:rgba(61,240,122,.1);color:var(--green);border:1px solid rgba(61,240,122,.3)}
+.p-act{background:rgba(0,170,255,.1);color:var(--blue);border:1px solid rgba(0,170,255,.3)}
+.p-done{background:rgba(122,171,204,.08);color:var(--silver);border:1px solid rgba(122,171,204,.2)}
+.pb{padding:13px 23px 23px}
+.pcat{font-family:'Exo 2',sans-serif;font-size:.6rem;letter-spacing:3px;color:var(--blue);text-transform:uppercase;margin-bottom:5px}
+.pname{font-family:'Exo 2',sans-serif;font-weight:700;font-size:1.03rem;color:var(--white);margin-bottom:9px}
+.pdesc{font-size:.85rem;color:var(--silver);line-height:1.67;margin-bottom:15px}
+.plink{font-family:'Exo 2',sans-serif;font-weight:600;font-size:.67rem;letter-spacing:1.5px;color:var(--blue);text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;gap:7px;transition:gap .2s,color .2s}
+.plink:hover{gap:13px;color:var(--green)}
+
+/* ── VIDEOS ── */
+#videos{background:var(--bg2)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px}
+.vc{background:var(--bg3);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .28s}
+.vc:hover{transform:translateY(-5px);box-shadow:0 18px 58px rgba(0,0,0,.45);border-color:rgba(0,170,255,.4)}
+.ve{width:100%;aspect-ratio:16/9}
+.ve iframe{width:100%;height:100%;border:none;display:block}
+.vi{padding:15px 19px 20px}
+.vcat{font-family:'Exo 2',sans-serif;font-size:.6rem;letter-spacing:3px;color:var(--green);text-transform:uppercase;margin-bottom:5px}
+.vtitle{font-family:'Exo 2',sans-serif;font-weight:700;font-size:.92rem;color:var(--white);line-height:1.4;margin-bottom:7px}
+.vmeta{font-size:.76rem;color:var(--dim)}
+.vmeta span{color:var(--blue)}
+
+/* placeholder video cards */
+.vp{background:var(--bg3);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .28s;cursor:pointer}
+.vp:hover{transform:translateY(-5px);box-shadow:0 18px 58px rgba(0,0,0,.45);border-color:rgba(0,170,255,.4)}
+.vthumb{aspect-ratio:16/9;background:linear-gradient(135deg,#0a1e34,#0f2b44);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.vthumb::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 35% 50%,rgba(0,170,255,.12),transparent 60%)}
+.pring{width:56px;height:56px;border-radius:50%;background:rgba(0,170,255,.15);border:2px solid rgba(0,170,255,.5);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transition:all .25s}
+.vp:hover .pring{background:var(--blue);border-color:var(--blue);transform:scale(1.12)}
+.pring svg{fill:#fff;margin-left:3px}
+.vep{position:absolute;top:10px;left:12px;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.6rem;letter-spacing:2px;color:var(--blue);background:rgba(6,16,28,.78);padding:2px 8px;border-radius:3px}
+.vdur{position:absolute;bottom:9px;right:10px;font-family:'Exo 2',sans-serif;font-size:.66rem;color:var(--silver);background:rgba(6,16,28,.78);padding:2px 7px;border-radius:3px}
+
+/* ── SOCIAL SECTION ── */
+#social{background:var(--bg);border-top:1px solid var(--border)}
+.socgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.soccard{
+  background:var(--bg2);border:1px solid var(--border);border-radius:10px;
+  padding:30px 20px;text-align:center;text-decoration:none;display:block;
+  position:relative;overflow:hidden;transition:all .28s;
+}
+.soccard::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .28s}
+.soccard.fb::before{background:radial-gradient(ellipse at 50% 0%,rgba(24,119,242,.18),transparent 65%)}
+.soccard.yt::before{background:radial-gradient(ellipse at 50% 0%,rgba(255,32,32,.18),transparent 65%)}
+.soccard.tt::before{background:radial-gradient(ellipse at 50% 0%,rgba(105,201,208,.15),transparent 65%)}
+.soccard.ig::before{background:radial-gradient(ellipse at 50% 0%,rgba(225,48,108,.15),transparent 65%)}
+.soccard:hover::before{opacity:1}
+.soccard:hover{transform:translateY(-5px)}
+.soccard.fb:hover{border-color:rgba(24,119,242,.5);box-shadow:0 12px 36px rgba(24,119,242,.15)}
+.soccard.yt:hover{border-color:rgba(255,32,32,.5);box-shadow:0 12px 36px rgba(255,32,32,.15)}
+.soccard.tt:hover{border-color:rgba(105,201,208,.5);box-shadow:0 12px 36px rgba(105,201,208,.15)}
+.soccard.ig:hover{border-color:rgba(225,48,108,.5);box-shadow:0 12px 36px rgba(225,48,108,.15)}
+.sico{font-size:2.2rem;display:block;margin-bottom:12px;position:relative;z-index:1}
+.splat{font-family:'Exo 2',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:1.5px;color:var(--white);margin-bottom:5px;position:relative;z-index:1}
+.shandle{font-size:.78rem;color:var(--silver);margin-bottom:12px;position:relative;z-index:1}
+.sact{font-family:'Exo 2',sans-serif;font-weight:600;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1}
+.soccard.fb .sact{color:#1877f2}
+.soccard.yt .sact{color:#ff2020}
+.soccard.tt .sact{color:#69c9d0}
+.soccard.ig .sact{color:#e1306c}
+
+/* ── WHY ── */
+#why{background:var(--bg2);border-top:1px solid var(--border)}
+.why2col{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.why2col h2{font-family:'Exo 2',sans-serif;font-weight:900;font-size:clamp(1.85rem,3.5vw,2.8rem);color:var(--white);line-height:1.08;margin-bottom:14px}
+.why2col h2 span{color:var(--blue)}
+.why2col>div>p{font-size:.95rem;color:var(--silver);line-height:1.8;margin-bottom:26px}
+.checks{display:flex;flex-direction:column;gap:13px}
+.ck{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--silver)}
+.ck::before{content:'✓';flex-shrink:0;width:26px;height:26px;border-radius:50%;background:rgba(61,240,122,.1);border:1px solid rgba(61,240,122,.3);color:var(--green);font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.spanel{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:28px 30px}
+.spanel h3{font-family:'Exo 2',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.pr{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--border)}
+.pr:last-child{border-bottom:none;padding-bottom:0}
+.pdot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.plbl{font-family:'Exo 2',sans-serif;font-weight:600;font-size:.87rem;color:var(--white);margin-bottom:2px}
+.pval{font-size:.75rem;color:var(--dim)}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg);border-top:1px solid var(--border);text-align:center}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;max-width:680px;margin:0 auto 42px}
+.cb{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:24px 18px;transition:border-color .25s}
+.cb:hover{border-color:rgba(0,170,255,.4)}
+.ci{font-size:1.5rem;margin-bottom:9px}
+.cl{font-family:'Exo 2',sans-serif;font-size:.6rem;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-bottom:5px}
+.cv{font-size:.88rem;color:var(--white);font-weight:600}
+
+/* ── FOOTER ── */
+footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid var(--border);padding:0 5%}
+.ftop{padding:44px 0 34px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px;border-bottom:1px solid var(--border)}
+.ft-logo-row{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.ft-logo-row .logo-svg-wrap{width:44px;height:44px}
+.ft-brand{font-family:'Exo 2',sans-serif;font-weight:900;font-size:1rem;color:var(--white)}
+.ft-brand span{color:var(--blue)}
+.ft-slogan-text{font-size:.82rem;color:var(--silver);line-height:1.75;margin-bottom:18px}
+.ft-socs{display:flex;gap:9px}
+.fsoc{width:34px;height:34px;border-radius:7px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--silver);transition:all .2s}
+.fsoc:hover{border-color:var(--blue);color:var(--blue);background:rgba(0,170,255,.1)}
+.ft-col h4{font-family:'Exo 2',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-bottom:16px}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ft-col ul a{font-size:.85rem;color:var(--silver);text-decoration:none;transition:color .2s}
+.ft-col ul a:hover{color:var(--blue)}
+.fbot{padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fbl{font-family:'Exo 2',sans-serif;font-size:.64rem;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.fbl span{color:var(--blue)}
+.fbr{font-size:.64rem;color:var(--dim);letter-spacing:1px}
+.fbr span{color:var(--green)}
+
+/* ── ANIMS ── */
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;gap:44px;padding-top:54px}
+  .hero-right{order:-1}
+  .big-logo-svg{width:min(340px,90%)}
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .why2col{grid-template-columns:1fr}
+  .socgrid{grid-template-columns:repeat(2,1fr)}
+  .ftop{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  nav{padding:0 4%}
+  .nav-links a{padding:6px 10px;font-size:.68rem;letter-spacing:1px}
+  .nav-socials{display:none}
+  .hero-soc-row .hsoc span{display:none}
+  .socgrid{grid-template-columns:1fr 1fr}
+  footer{padding:0 4%}
+}
+</style>
+</head>
+<body>
+
+<!-- ANIMATED BG -->
+<div class="bg-wrap">
+  <div class="bg-grid"></div>
+  <div class="bg-glow1"></div>
+  <div class="bg-glow2"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo-area" href="#home">
+    <!-- Inline SVG logo replica of SA Tech Labs -->
+    <div class="logo-svg-wrap">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" fill="#081830"/>
+        <!-- circle ring -->
+        <circle cx="50" cy="45" r="36" fill="none" stroke="#00aaff" stroke-width="2.5" stroke-dasharray="4 2"/>
+        <!-- dots on circle -->
+        <circle cx="50" cy="9" r="3.5" fill="#00aaff"/>
+        <circle cx="85" cy="62" r="3.5" fill="#00aaff"/>
+        <circle cx="15" cy="62" r="3.5" fill="#00aaff"/>
+        <!-- circuit lines -->
+        <line x1="14" y1="50" x2="28" y2="50" stroke="#00aaff" stroke-width="1.5"/>
+        <circle cx="11" cy="50" r="2.5" fill="none" stroke="#00aaff" stroke-width="1.5"/>
+        <line x1="14" y1="43" x2="26" y2="43" stroke="#00aaff" stroke-width="1.5"/>
+        <circle cx="11" cy="43" r="2.5" fill="none" stroke="#00aaff" stroke-width="1.5"/>
+        <!-- S letter -->
+        <text x="28" y="56" font-family="Arial Black,sans-serif" font-weight="900" font-size="28" fill="url(#sg)">S</text>
+        <!-- A letter -->
+        <text x="52" y="56" font-family="Arial Black,sans-serif" font-weight="900" font-size="28" fill="#00aaff">A</text>
+        <!-- wifi under A -->
+        <g transform="translate(57,57)">
+          <path d="M0,0 Q4,-4 8,0" fill="none" stroke="#3df07a" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M-2,2.5 Q6,-6 10,2.5" fill="none" stroke="#3df07a" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="4" cy="1.5" r="1.2" fill="#3df07a"/>
+        </g>
+        <!-- router icon under letters -->
+        <rect x="38" y="60" width="24" height="9" rx="2" fill="none" stroke="#aaccee" stroke-width="1.2"/>
+        <rect x="40" y="62" width="3" height="5" rx="0.8" fill="#aaccee"/>
+        <rect x="45" y="62" width="3" height="5" rx="0.8" fill="#aaccee"/>
+        <rect x="50" y="62" width="3" height="5" rx="0.8" fill="#aaccee"/>
+        <!-- TECH LABS text -->
+        <text x="50" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8.5" fill="#3df07a" letter-spacing="2">TECH LABS</text>
+        <defs>
+          <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#aaccee"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="logo-text-wrap">
+      <div class="logo-brand">Shafi<span>Alee</span> Tech Labs</div>
+      <div class="logo-slogan">Learn · Build · Deploy</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#contact" class="nav-cta">Get Quote</a></li>
+  </ul>
+
+  <div class="nav-socials">
+    <a class="nsoc" href="https://www.facebook.com/share/1ERvFbE7i4/?mibextid=wwXIfr" target="_blank" title="Facebook">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <a class="nsoc" href="https://www.youtube.com/@shafialeetechlabs" target="_blank" title="YouTube">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.94 1.95C5.12 20 12 20 12 20s6.88 0 8.6-.47a2.78 2.78 0 001.94-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+    </a>
+    <a class="nsoc" href="https://www.tiktok.com/@shafialeetechlabs" target="_blank" title="TikTok">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 106.34 6.34V8.69a8.18 8.18 0 004.78 1.53V6.77a4.85 4.85 0 01-1.01-.08z"/></svg>
+    </a>
+    <a class="nsoc" href="https://www.instagram.com/shafialeetechlabs" target="_blank" title="Instagram">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="3"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="t-badge"><div class="ldot"></div>Live</div>
+  <div class="t-track"><div class="t-inner">
+    <span>🌐 <b>Gateway Router</b> — MikroTik, Huawei, Ruijie Reyee</span>
+    <span>🔀 <b>Switches</b> — Ubiquiti, Ai-Tek, Reyee managed switching</span>
+    <span>📶 <b>WiFi</b> — Wire &amp; Wireless complete solutions</span>
+    <span>📞 <b>VoIP</b> — Dinstar gateways &amp; IP telephony</span>
+    <span>🔒 <b>Access Control</b> — Biometric, RFID, Parking Barrier</span>
+    <span>🕐 <b>Attendance System</b> — Face ID, fingerprint &amp; HR sync</span>
+    <span>🔦 <b>Fiber</b> — V-Sol OLT/ONT solutions</span>
+    <span>📹 <b>CCTV</b> — IMOU, Dahua, Hikvision IP cameras</span>
+    <span>🌐 <b>Gateway Router</b> — MikroTik, Huawei, Ruijie Reyee</span>
+    <span>🔀 <b>Switches</b> — Ubiquiti, Ai-Tek, Reyee managed switching</span>
+    <span>📶 <b>WiFi</b> — Wire &amp; Wireless complete solutions</span>
+    <span>📞 <b>VoIP</b> — Dinstar gateways &amp; IP telephony</span>
+    <span>🔒 <b>Access Control</b> — Biometric, RFID, Parking Barrier</span>
+    <span>🕐 <b>Attendance System</b> — Face ID, fingerprint &amp; HR sync</span>
+    <span>🔦 <b>Fiber</b> — V-Sol OLT/ONT solutions</span>
+    <span>📹 <b>CCTV</b> — IMOU, Dahua, Hikvision IP cameras</span>
+  </div></div>
+</div>
+
+<!-- HERO -->
+<div id="home" class="hero">
+  <div>
+    <div class="hero-eyebrow">Complete Networking &amp; Security Solutions</div>
+    <h1>
+      <span class="c1">Shafi</span><span class="c2">Alee</span><br>
+      <span class="c1">Tech </span><span class="c3">Labs</span>
+    </h1>
+    <div class="hero-lbd">Learn · Build · Deploy</div>
+    <p class="hero-desc">
+      Gateway Router, Switches, Routing &amp; Switching, Active Passive, WiFi, Access Control, Attendance System, CCTV — Wire &amp; Wireless <strong style="color:var(--white)">Complete Networking Solution.</strong>
+    </p>
+    <div class="hero-tags">
+      <span class="htag">Gateway Router</span>
+      <span class="htag">Switches</span>
+      <span class="htag">Routing &amp; Switching</span>
+      <span class="htag g">Active / Passive</span>
+      <span class="htag g">WiFi Solutions</span>
+      <span class="htag">Access Control</span>
+      <span class="htag">Attendance System</span>
+      <span class="htag g">CCTV</span>
+      <span class="htag">Fiber Optic</span>
+      <span class="htag g">VoIP / Dinstar</span>
+      <span class="htag">Parking Barrier</span>
+      <span class="htag g">ISP Systems</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#services" class="btn-fill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Explore Services
+      </a>
+      <a href="#videos" class="btn-line">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Watch Tutorials
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hst"><div class="hst-n">500+</div><div class="hst-l">Projects Done</div></div>
+      <div class="hst"><div class="hst-n">8+</div><div class="hst-l">Years Active</div></div>
+      <div class="hst"><div class="hst-n">99.9%</div><div class="hst-l">Uptime SLA</div></div>
+      <div class="hst"><div class="hst-n">24/7</div><div class="hst-l">Support</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- BIG SVG LOGO -->
+    <div class="big-logo-svg">
+      <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#aacce8"/>
+          </linearGradient>
+          <linearGradient id="ag" x1="0" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#00aaff"/>
+            <stop offset="100%" stop-color="#0055aa"/>
+          </linearGradient>
+          <filter id="glow2">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- outer ring -->
+        <circle cx="180" cy="145" r="110" fill="none" stroke="#00aaff" stroke-width="2" stroke-dasharray="6 3" opacity="0.7" filter="url(#glow2)"/>
+        <!-- ring dots -->
+        <circle cx="180" cy="35" r="6" fill="#00aaff" filter="url(#glow2)"/>
+        <circle cx="288" cy="200" r="6" fill="#00aaff" filter="url(#glow2)"/>
+        <circle cx="72" cy="200" r="6" fill="#00aaff" filter="url(#glow2)"/>
+        <circle cx="255" cy="60" r="4" fill="#3df07a"/>
+        <circle cx="105" cy="60" r="4" fill="#3df07a"/>
+
+        <!-- circuit lines left -->
+        <line x1="48" y1="135" x2="78" y2="135" stroke="#00aaff" stroke-width="2"/>
+        <circle cx="44" cy="135" r="5" fill="none" stroke="#00aaff" stroke-width="2"/>
+        <line x1="48" y1="118" x2="75" y2="118" stroke="#00aaff" stroke-width="2"/>
+        <circle cx="44" cy="118" r="5" fill="none" stroke="#00aaff" stroke-width="2"/>
+        <line x1="48" y1="152" x2="75" y2="152" stroke="#00aaff" stroke-width="2"/>
+        <circle cx="44" cy="152" r="5" fill="none" stroke="#00aaff" stroke-width="2"/>
+
+        <!-- S letter -->
+        <text x="82" y="178" font-family="Arial Black,sans-serif" font-weight="900" font-size="100" fill="url(#sg2)">S</text>
+        <!-- A letter -->
+        <text x="178" y="178" font-family="Arial Black,sans-serif" font-weight="900" font-size="100" fill="url(#ag)">A</text>
+
+        <!-- WiFi symbol inside A -->
+        <g transform="translate(208,148)" filter="url(#glow2)">
+          <path d="M0,0 Q11,-11 22,0" fill="none" stroke="#3df07a" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M-5,6 Q16,-16 27,6" fill="none" stroke="#3df07a" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="11" cy="4" r="3.5" fill="#3df07a"/>
+        </g>
+
+        <!-- router/switch icon -->
+        <rect x="130" y="190" width="100" height="28" rx="5" fill="none" stroke="#7aaabb" stroke-width="2"/>
+        <rect x="138" y="196" width="10" height="16" rx="2" fill="#4488aa" opacity="0.8"/>
+        <rect x="153" y="196" width="10" height="16" rx="2" fill="#4488aa" opacity="0.8"/>
+        <rect x="168" y="196" width="10" height="16" rx="2" fill="#4488aa" opacity="0.8"/>
+        <rect x="183" y="196" width="10" height="16" rx="2" fill="#4488aa" opacity="0.8"/>
+        <circle cx="215" cy="204" r="4" fill="#3df07a" opacity="0.9"/>
+
+        <!-- ShafiAlee text -->
+        <text x="180" y="246" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="32" fill="#ffffff" letter-spacing="1">
+          <tspan fill="#ffffff">Shafi</tspan><tspan fill="#00aaff">Alee</tspan>
+        </text>
+
+        <!-- TECH LABS -->
+        <line x1="60" y1="264" x2="136" y2="264" stroke="#00aaff" stroke-width="1.5"/>
+        <text x="180" y="270" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#3df07a" letter-spacing="6">TECH LABS</text>
+        <line x1="224" y1="264" x2="300" y2="264" stroke="#00aaff" stroke-width="1.5"/>
+
+        <!-- tagline icons -->
+        <text x="100" y="296" font-family="Arial,sans-serif" font-size="11" fill="#4488aa" letter-spacing="1">⬡ NETWORKING</text>
+        <text x="204" y="296" font-family="Arial,sans-serif" font-size="11" fill="#4488aa" letter-spacing="1">⬡ IT INFRA</text>
+
+        <!-- LEARN BUILD DEPLOY -->
+        <text x="180" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#00aaff" letter-spacing="4">LEARN . BUILD . DEPLOY</text>
+      </svg>
+    </div>
+
+    <div class="hero-soc-row">
+      <a class="hsoc fb" href="https://www.facebook.com/share/1ERvFbE7i4/?mibextid=wwXIfr" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        <span>Facebook</span>
+      </a>
+      <a class="hsoc yt" href="https://www.youtube.com/@shafialeetechlabs" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.94 1.95C5.12 20 12 20 12 20s6.88 0 8.6-.47a2.78 2.78 0 001.94-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+        <span>YouTube</span>
+      </a>
+      <a class="hsoc tt" href="https://www.tiktok.com/@shafialeetechlabs" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 106.34 6.34V8.69a8.18 8.18 0 004.78 1.53V6.77a4.85 4.85 0 01-1.01-.08z"/></svg>
+        <span>TikTok</span>
+      </a>
+      <a class="hsoc ig" href="https://www.instagram.com/shafialeetechlabs" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="3"/></svg>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="sh">
+      <div class="stag">// navigate</div>
+      <div class="stitle">Quick <span>Navigation</span></div>
+      <div class="sline"></div>
+    </div>
+    <div class="menu-grid">
+      <a class="mtile" href="#home"><span class="mico">🏠</span><div class="mnum">01 / HOME</div><div class="mlbl">HOME</div><div class="mdsc">Overview of ShafiAlee Tech Labs and our mission.</div></a>
+      <a class="mtile" href="#services"><span class="mico">⚙️</span><div class="mnum">02 / SERVICES</div><div class="mlbl">SERVICES</div><div class="mdsc">Full networking, CCTV, VoIP, access control offerings.</div></a>
+      <a class="mtile" href="#projects"><span class="mico">📁</span><div class="mnum">03 / PROJECTS</div><div class="mlbl">PROJECTS</div><div class="mdsc">Real deployments across offices, factories, campuses.</div></a>
+      <a class="mtile" href="#videos"><span class="mico">🎬</span><div class="mnum">04 / VIDEOS</div><div class="mlbl">VIDEOS</div><div class="mdsc">Installation guides, demos &amp; tech tutorials.</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="wrap">
+    <div class="sh brands-intro">
+      <div class="stag" style="text-align:center">// authorized brands</div>
+      <div class="stitle" style="text-align:center">Brands We <span>Work With</span></div>
+      <div class="ssub" style="text-align:center;margin:12px auto 0">We supply, install and support genuine products from industry-leading brands across all solution categories.</div>
+      <div class="sline" style="margin:16px auto 0"></div>
+    </div>
+    <div class="brands-cats">
+
+      <div class="brand-row-wrap">
+        <div class="brand-row-title">🌐 Data Communication — Networking &amp; WiFi</div>
+        <div class="brand-row">
+          <div class="brand-pill"><div class="brand-dot bd-blue"></div>Ubiquiti<span class="brand-badge bb-net">UniFi / EdgeMAX</span></div>
+          <div class="brand-pill"><div class="brand-dot bd-blue"></div>Huawei eKit<span class="brand-badge bb-net">SMB Series</span></div>
+          <div class="brand-pill"><div class="brand-dot bd-blue"></div>Ruijie Reyee<span class="brand-badge bb-net">Routers &amp; APs</span></div>
+          <div class="brand-pill"><div class="brand-dot bd-blue"></div>Ai-Tek<span class="brand-badge bb-net">Switches &amp; PoE</span></div>
+          <div class="brand-pill"><div class="brand-dot bd-blue"></div>MikroTik<span class="brand-badge bb-net">RouterOS / CCR</span></div>
+        </div>
+      </div>
+
+      <div class="brand-row-wrap">
+        <div class="brand-row-title">📞 VoIP &amp; IP Telephony</div>
+        <div class="brand-row">
+          <div class="brand-pill"><div class="brand-dot bd-purple"></div>Dinstar<span class="brand-badge bb-voip">GSM / VoIP Gateway</span></div>
+        </div>
+      </div>
+
+      <div class="brand-row-wrap">
+        <div class="brand-row-title">🔒 Attendance, Access Control &amp; Parking</div>
+        <div class="brand-row">
+          <div class="brand-pill"><div class="brand-dot bd-green"></div>ZKTeco<span class="brand-badge bb-att">Biometric / RFID</span></div>
+          <div class="brand-pill"><div class="brand-dot bd-green"></div>Hikvision<span class="brand-badge bb-att">Face Recognition</span></div>
+          <div class="brand-pill"><div class="brand-dot bd-green"></div>Parking Barrier<span class="brand-badge bb-att">Auto Gate Systems</span></div>
+        </div>
+      </div>
+
+      <div class="brand-row-wrap">
+        <div class="brand-row-title">🔦 Fiber Optic Solutions</div>
+        <div class="brand-row">
+          <div class="brand-pill"><div class="brand-dot bd-amber"></div>V-Sol<span class="brand-badge bb-fiber">OLT / ONT / GPON</span></div>
+        </div>
+      </div>
+
+      <div class="brand-row-wrap">
+        <div class="brand-row-title">📹 CCTV &amp; Video Surveillance</div>
+        <div class="brand-row">
+          <div class="brand-pill"><div class="brand-dot bd-red"></div>IMOU<span class="brand-badge bb-cctv">Dahua Sub-Brand</span></div>
+          <div class="brand-pill"><div class="brand-dot bd-red"></div>Dahua<span class="brand-badge bb-cctv">IP Cameras / NVR</span></div>
+          <div class="brand-pill"><div class="brand-dot bd-red"></div>Hikvision<span class="brand-badge bb-cctv">4K / PTZ / DVR</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="sh">
+      <div class="stag">// what we do</div>
+      <div class="stitle">Our <span>Services</span></div>
+      <div class="ssub">End-to-end infrastructure solutions designed, installed &amp; maintained by certified engineers in Karachi &amp; across Pakistan.</div>
+      <div class="sline"></div>
+    </div>
+    <div class="svc-grid">
+      <div class="sc">
+        <div class="si">🌐</div>
+        <div class="sn">Gateway Router &amp; Routing</div>
+        <div class="sd">Enterprise router setup, BGP/OSPF, gateway management, WAN/LAN optimization, load balancing, and Active/Passive failover for businesses &amp; ISPs.</div>
+        <div class="stgs"><span class="tg">MikroTik</span><span class="tg">Huawei eKit</span><span class="tg a">Ruijie Reyee</span></div>
+      </div>
+      <div class="sc">
+        <div class="si">🔀</div>
+        <div class="sn">Switches — Active &amp; Passive</div>
+        <div class="sd">Managed/unmanaged switching, VLAN design, PoE+ deployment, structured Cat6/fiber cabling &amp; complete passive network infrastructure for offices.</div>
+        <div class="stgs"><span class="tg">Ubiquiti</span><span class="tg g">Ai-Tek PoE</span><span class="tg a">Reyee</span></div>
+      </div>
+      <div class="sc">
+        <div class="si">📶</div>
+        <div class="sn">WiFi — Wire &amp; Wireless</div>
+        <div class="sd">Seamless wireless coverage, mesh networks, hotspot &amp; captive portal, enterprise AP deployment, site surveys &amp; signal optimization.</div>
+        <div class="stgs"><span class="tg">Ubiquiti UniFi</span><span class="tg g">Reyee Mesh</span><span class="tg a">Huawei eKit</span></div>
+      </div>
+      <div class="sc">
+        <div class="si">📞</div>
+        <div class="sn">VoIP &amp; IP Telephony</div>
+        <div class="sd">GSM/VoIP gateways, SIP trunking, cloud PBX, call recording, IVR, and PSTN integration for offices, hotels and call centers.</div>
+        <div class="stgs"><span class="tg p">Dinstar</span><span class="tg p">3CX PBX</span><span class="tg p">SIP/GSM</span></div>
+      </div>
+      <div class="sc">
+        <div class="si">🔒</div>
+        <div class="sn">Access Control &amp; Parking</div>
+        <div class="sd">Biometric fingerprint, face recognition, RFID card readers, electric locks, door controllers, parking barrier gates &amp; centralized management.</div>
+        <div class="stgs"><span class="tg g">ZKTeco</span><span class="tg g">Hikvision</span><span class="tg a">Parking Barrier</span></div>
+      </div>
+      <div class="sc">
+        <div class="si">🕐</div>
+        <div class="sn">Attendance System</div>
+        <div class="sd">Automated employee time &amp; attendance terminals with face ID, fingerprint, HR software integration, payroll export &amp; multi-site sync.</div>
+        <div class="stgs"><span class="tg g">ZKTeco</span><span class="tg g">Face ID</span><span class="tg g">HR Sync</span></div>
+      </div>
+      <div class="sc">
+        <div class="si">🔦</div>
+        <div class="sn">Fiber Optic — GPON / OLT</div>
+        <div class="sd">FTTH/FTTB fiber network design, V-Sol OLT/ONT deployment, splitter installation, GPON provisioning and fiber troubleshooting for ISPs.</div>
+        <div class="stgs"><span class="tg a">V-Sol</span><span class="tg a">GPON</span><span class="tg a">FTTH</span></div>
+      </div>
+      <div class="sc">
+        <div class="si">📹</div>
+        <div class="sn">CCTV Surveillance</div>
+        <div class="sd">Full IP camera systems with NVR/DVR, 4K/8MP cameras, remote live view, motion alerts, LPR &amp; cloud backup for homes and enterprises.</div>
+        <div class="stgs"><span class="tg r">IMOU</span><span class="tg r">Dahua</span><span class="tg r">Hikvision</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sh">
+      <div class="stag">// our deployments</div>
+      <div class="stitle">Featured <span>Projects</span></div>
+      <div class="ssub">Real-world installations across commercial, industrial &amp; educational environments in Karachi and Pakistan.</div>
+      <div class="sline"></div>
+    </div>
+    <div class="pgrid">
+      <div class="pc">
+        <div class="ph"><div class="pico">🏢</div><span class="pbg p-live">Live</span></div>
+        <div class="pb">
+          <div class="pcat">Networking + CCTV</div>
+          <div class="pname">Corporate HQ — 5-Floor LAN + 64-Camera System</div>
+          <div class="pdesc">MikroTik core routing, Ubiquiti switches, managed Wi-Fi, and 64-camera Hikvision IP CCTV with centralized NVR &amp; remote monitoring dashboard.</div>
+          <a href="#contact" class="plink">Enquire Similar →</a>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="ph"><div class="pico">🏭</div><span class="pbg p-live">Live</span></div>
+        <div class="pb">
+          <div class="pcat">Access Control + Attendance</div>
+          <div class="pname">Factory — ZKTeco Biometric Entry &amp; Payroll Sync</div>
+          <div class="pdesc">12 ZKTeco biometric terminals + Parking Barrier gates across 4 entry zones with automated HR payroll export and real-time employee tracking.</div>
+          <a href="#contact" class="plink">Enquire Similar →</a>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="ph"><div class="pico">🏫</div><span class="pbg p-act">Active</span></div>
+        <div class="pb">
+          <div class="pcat">WiFi + Routing</div>
+          <div class="pname">School Campus — Reyee Mesh + MikroTik Bandwidth Control</div>
+          <div class="pdesc">Campus-wide Ruijie Reyee mesh Wi-Fi with MikroTik bandwidth management, VLAN per department and content filtering across 6 buildings.</div>
+          <a href="#contact" class="plink">Enquire Similar →</a>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="ph"><div class="pico">🏨</div><span class="pbg p-done">Completed</span></div>
+        <div class="pb">
+          <div class="pcat">Full Infrastructure</div>
+          <div class="pname">Hotel — VoIP + CCTV + WiFi + Access Control</div>
+          <div class="pdesc">Dinstar VoIP gateway, Dahua 80-camera CCTV, Ubiquiti guest Wi-Fi, and ZKTeco staff attendance — one fully integrated solution.</div>
+          <a href="#contact" class="plink">Enquire Similar →</a>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="ph"><div class="pico">🏥</div><span class="pbg p-act">Active</span></div>
+        <div class="pb">
+          <div class="pcat">ISP + Fiber</div>
+          <div class="pname">ISP Network — V-Sol GPON + MikroTik Core</div>
+          <div class="pdesc">V-Sol OLT FTTH deployment for 500+ subscribers, MikroTik CCR core router, PPPoE management, and hotspot billing system.</div>
+          <a href="#contact" class="plink">Enquire Similar →</a>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="ph"><div class="pico">🛒</div><span class="pbg p-done">Completed</span></div>
+        <div class="pb">
+          <div class="pcat">CCTV + Access</div>
+          <div class="pname">Retail Chain — 12-Branch IMOU + Hikvision Surveillance</div>
+          <div class="pdesc">Cloud-managed IMOU &amp; Hikvision CCTV plus RFID access control across 12 retail branches with head-office live view &amp; incident reports.</div>
+          <a href="#contact" class="plink">Enquire Similar →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="wrap" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="sh">
+      <div class="stag">// learn with us</div>
+      <div class="stitle">Tutorial <span>Videos</span></div>
+      <div class="ssub">Watch our step-by-step installation guides and configuration walkthroughs. Subscribe on YouTube for more!</div>
+      <div class="sline"></div>
+    </div>
+    <div class="vgrid">
+
+      <div class="vc">
+        <div class="ve"><iframe src="https://www.youtube.com/embed/OdYC5x05pns" title="ShafiAlee Tech Labs" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vi">
+          <div class="vcat">ShafiAlee Tech Labs</div>
+          <div class="vtitle">Networking Tutorial — ShafiAlee Tech Labs</div>
+          <div class="vmeta"><span>▶</span> Subscribe @shafialeetechlabs</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="ve"><iframe src="https://www.youtube.com/embed/3NIOsrUYjGw" title="ShafiAlee Tech Labs" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vi">
+          <div class="vcat">ShafiAlee Tech Labs</div>
+          <div class="vtitle">Networking Tutorial — ShafiAlee Tech Labs</div>
+          <div class="vmeta"><span>▶</span> Subscribe @shafialeetechlabs</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="ve"><iframe src="https://www.youtube.com/embed/k9QgMnaBh-Y" title="ShafiAlee Tech Labs" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vi">
+          <div class="vcat">ShafiAlee Tech Labs</div>
+          <div class="vtitle">Networking Tutorial — ShafiAlee Tech Labs</div>
+          <div class="vmeta"><span>▶</span> Subscribe @shafialeetechlabs</div>
+        </div>
+      </div>
+
+      <div class="vp" onclick="window.open('https://www.youtube.com/@shafialeetechlabs','_blank')">
+        <div class="vthumb"><div class="vep">YT</div><div class="pring"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vdur">Channel</div></div>
+        <div class="vi"><div class="vcat">YouTube Channel</div><div class="vtitle">More Tutorials — MikroTik, Reyee, V-Sol, ZKTeco &amp; More</div><div class="vmeta"><span>▶</span> Visit @shafialeetechlabs</div></div>
+      </div>
+
+      <div class="vp" onclick="window.open('https://www.tiktok.com/@shafialeetechlabs','_blank')">
+        <div class="vthumb"><div class="vep">TT</div><div class="pring"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vdur">Shorts</div></div>
+        <div class="vi"><div class="vcat">TikTok</div><div class="vtitle">Short Tips — Networking, CCTV &amp; Access Control Quick Clips</div><div class="vmeta"><span>▶</span> Follow @shafialeetechlabs</div></div>
+      </div>
+
+      <div class="vp" onclick="window.open('https://www.facebook.com/share/1ERvFbE7i4/?mibextid=wwXIfr','_blank')">
+        <div class="vthumb"><div class="vep">FB</div><div class="pring"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vdur">Videos</div></div>
+        <div class="vi"><div class="vcat">Facebook Page</div><div class="vtitle">Videos, Updates &amp; Project Posts — ShafiAlee Tech Labs</div><div class="vmeta"><span>▶</span> Like &amp; Follow our page</div></div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:42px">
+      <a href="https://www.youtube.com/@shafialeetechlabs" target="_blank" class="btn-fill">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.94 1.95C5.12 20 12 20 12 20s6.88 0 8.6-.47a2.78 2.78 0 001.94-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+        Subscribe on YouTube
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="wrap">
+    <div class="sh">
+      <div class="stag">// follow us</div>
+      <div class="stitle">Find Us On <span>Social Media</span></div>
+      <div class="ssub">Follow ShafiAlee Tech Labs for daily networking tips, tutorials, project updates &amp; live tech content.</div>
+      <div class="sline"></div>
+    </div>
+    <div class="socgrid">
+      <a class="soccard fb" href="https://www.facebook.com/share/1ERvFbE7i4/?mibextid=wwXIfr" target="_blank">
+        <span class="sico"><svg width="36" height="36" viewBox="0 0 24 24" fill="#1877f2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></span>
+        <div class="splat">Facebook</div>
+        <div class="shandle">ShafiAlee Tech Labs</div>
+        <span class="sact">Follow Page →</span>
+      </a>
+      <a class="soccard yt" href="https://www.youtube.com/@shafialeetechlabs" target="_blank">
+        <span class="sico"><svg width="36" height="36" viewBox="0 0 24 24" fill="#ff2020"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.94 1.95C5.12 20 12 20 12 20s6.88 0 8.6-.47a2.78 2.78 0 001.94-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></span>
+        <div class="splat">YouTube</div>
+        <div class="shandle">@shafialeetechlabs</div>
+        <span class="sact">Subscribe →</span>
+      </a>
+      <a class="soccard tt" href="https://www.tiktok.com/@shafialeetechlabs" target="_blank">
+        <span class="sico"><svg width="36" height="36" viewBox="0 0 24 24" fill="#69c9d0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 106.34 6.34V8.69a8.18 8.18 0 004.78 1.53V6.77a4.85 4.85 0 01-1.01-.08z"/></svg></span>
+        <div class="splat">TikTok</div>
+        <div class="shandle">@shafialeetechlabs</div>
+        <span class="sact">Follow →</span>
+      </a>
+      <a class="soccard ig" href="https://www.instagram.com/shafialeetechlabs" target="_blank">
+        <span class="sico"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="3"/></svg></span>
+        <div class="splat">Instagram</div>
+        <div class="shandle">@shafialeetechlabs</div>
+        <span class="sact">Follow →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="wrap" style="background:var(--bg2);border-top:1px solid var(--border)">
+    <div class="why2col">
+      <div>
+        <div class="stag">// why choose us</div>
+        <h2>Certified Engineers,<br><span>Real-World Results</span></h2>
+        <p>We don't just sell hardware — we design, implement &amp; maintain complete infrastructure solutions. Authorized reseller for Ubiquiti, Hikvision, Dahua, IMOU, MikroTik, Dinstar, V-Sol and more.</p>
+        <div class="checks">
+          <div class="ck">Authorized reseller — genuine products with warranty</div>
+          <div class="ck">MikroTik, Ubiquiti &amp; Hikvision certified engineers</div>
+          <div class="ck">On-site survey, custom design &amp; full documentation</div>
+          <div class="ck">Post-installation AMC support with SLA guarantee</div>
+          <div class="ck">Competitive pricing — office, factory &amp; ISP scale</div>
+          <div class="ck">Karachi-based · Nationwide project deployments</div>
+        </div>
+      </div>
+      <div class="spanel">
+        <h3>System Status</h3>
+        <div class="pr"><div class="pdot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></div><div><div class="plbl">Network Monitoring</div><div class="pval">All client networks — online &amp; stable</div></div></div>
+        <div class="pr"><div class="pdot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></div><div><div class="plbl">CCTV Cloud Backup</div><div class="pval">Hikvision/Dahua/IMOU — recording synced</div></div></div>
+        <div class="pr"><div class="pdot" style="background:#ffaa00;box-shadow:0 0 8px #ffaa00"></div><div><div class="plbl">Dinstar VoIP Gateway</div><div class="pval">Scheduled maintenance tonight 11 PM</div></div></div>
+        <div class="pr"><div class="pdot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></div><div><div class="plbl">Access Control Systems</div><div class="pval">All ZKTeco terminals responsive</div></div></div>
+        <div class="pr"><div class="pdot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></div><div><div class="plbl">V-Sol OLT / Fiber</div><div class="pval">All GPON ports active — no alarms</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap" style="background:var(--bg);border-top:1px solid var(--border);text-align:center">
+    <div class="sh" style="margin-bottom:34px">
+      <div class="stag">// reach out</div>
+      <div class="stitle">Get a Free <span>Consultation</span></div>
+      <div class="sline" style="margin:14px auto 0"></div>
+    </div>
+    <p style="font-size:.95rem;color:var(--silver);max-width:480px;margin:0 auto 38px;line-height:1.8">Tell us about your project — routers, switches, CCTV, VoIP, fiber or access control — and we'll get back within 24 hours.</p>
+    <div class="cgrid">
+      <div class="cb"><div class="ci">📧</div><div class="cl">Email</div><div class="cv">info@shafialeelabs.com</div></div>
+      <div class="cb"><div class="ci">📱</div><div class="cl">WhatsApp / Phone</div><div class="cv">+92 300 000 0000</div></div>
+      <div class="cb"><div class="ci">📍</div><div class="cl">Location</div><div class="cv">Karachi, Pakistan</div></div>
+    </div>
+    <div class="hero-btns" style="justify-content:center">
+      <a href="mailto:info@shafialeelabs.com" class="btn-fill">Send Enquiry</a>
+      <a href="https://wa.me/923000000000" class="btn-line">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftop">
+    <div>
+      <div class="ft-logo-row">
+        <div class="logo-svg-wrap" style="width:44px;height:44px;">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" fill="#081830"/>
+            <circle cx="50" cy="45" r="36" fill="none" stroke="#00aaff" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <circle cx="50" cy="9" r="3.5" fill="#00aaff"/><circle cx="85" cy="62" r="3.5" fill="#00aaff"/><circle cx="15" cy="62" r="3.5" fill="#00aaff"/>
+            <line x1="14" y1="50" x2="28" y2="50" stroke="#00aaff" stroke-width="1.5"/><circle cx="11" cy="50" r="2.5" fill="none" stroke="#00aaff" stroke-width="1.5"/>
+            <line x1="14" y1="43" x2="26" y2="43" stroke="#00aaff" stroke-width="1.5"/><circle cx="11" cy="43" r="2.5" fill="none" stroke="#00aaff" stroke-width="1.5"/>
+            <text x="28" y="56" font-family="Arial Black,sans-serif" font-weight="900" font-size="28" fill="#ddeeff">S</text>
+            <text x="52" y="56" font-family="Arial Black,sans-serif" font-weight="900" font-size="28" fill="#00aaff">A</text>
+            <text x="50" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8.5" fill="#3df07a" letter-spacing="2">TECH LABS</text>
+          </svg>
+        </div>
+        <div>
+          <div class="ft-brand">Shafi<span>Alee</span> Tech Labs</div>
+          <div style="font-size:.57rem;letter-spacing:3px;color:var(--green);margin-top:2px;">LEARN · BUILD · DEPLOY</div>
+        </div>
+      </div>
+      <div class="ft-slogan-text">Gateway Router, Switches, Routing &amp; Switching, Active Passive, WiFi, Access Control, Attendance System, CCTV — Wire &amp; Wireless Complete Networking Solution. Based in Karachi, Pakistan.</div>
+      <div class="ft-socs">
+        <a class="fsoc" href="https://www.facebook.com/share/1ERvFbE7i4/?mibextid=wwXIfr" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a class="fsoc" href="https://www.youtube.com/@shafialeetechlabs" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.94 1.95C5.12 20 12 20 12 20s6.88 0 8.6-.47a2.78 2.78 0 001.94-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></a>
+        <a class="fsoc" href="https://www.tiktok.com/@shafialeetechlabs" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 106.34 6.34V8.69a8.18 8.18 0 004.78 1.53V6.77a4.85 4.85 0 01-1.01-.08z"/></svg></a>
+        <a class="fsoc" href="https://www.instagram.com/shafialeetechlabs" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Gateway Router</a></li>
+        <li><a href="#services">Switches — Active/Passive</a></li>
+        <li><a href="#services">WiFi Solutions</a></li>
+        <li><a href="#services">VoIP / Dinstar</a></li>
+        <li><a href="#services">Fiber Optic / V-Sol</a></li>
+        <li><a href="#services">CCTV Surveillance</a></li>
+        <li><a href="#services">Access Control</a></li>
+        <li><a href="#services">Attendance System</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#brands">Brands</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#social">Social Media</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <div class="fbl">© 2025 <span>ShafiAlee Tech Labs</span> — All Rights Reserved</div>
+    <div class="fbr">Made with ❤️ in <span>Karachi, Pakistan</span></div>
+  </div>
+</footer>
+
+</body>
+</html>     
